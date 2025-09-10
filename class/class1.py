@@ -1,47 +1,27 @@
-# 클래스 만들기
-# =>클래스를 이용하면 같은 구조를 가지면서도 서로 다른 값을 가지는 객체를 만들 수 있다
-
-# 클래스 이름은 대문자로 시작
-class Sample :
-    pass
-
-# 클래스 사용하기
-# 변수 = 클래스 이름()
-a = Sample()
-b = Sample()
-
-
 # 학생 클래스 만들기
+class Student :
+    # 생성자
+    def __init__(self, id, name, grade):
+        # 학생의 정보를 저장 , 멤버변수 = 새로운 값
+            self.stu_id = id
+            self.stu_name = name
+            self.stu_grade = grade
 
-# 현실에 존재하는 학생이라는 객체를 
-# 프로그램에서 관리하기 위해 클래스를 설계하는 것
+    def info(self):
+        print(f'학번: {self.stu_id} 이름: {self.stu_name}')
 
-# 학생이 가지고 있는 데이터와 기능을 클래스로 표현
+# 클래스로 객체 생성 (학생의 정보x-> 생성x)
+# 객체를 생성할때 생성자(__init__)가 호출됨
+# => 학생 데이터를 강제로 입력 시킬때 생성자를 사용한다
+stu1 = Student(101,'둘리', 2)
+stu1.info()                                 #학번: 101 이름: 둘리
 
-class Student :                                          # 1. 클래스
-    def setdata(self, id, name, grade):        # 4. 함수(기능) = 학번, 이름, 학년 저장하는 함수
-        self.student_id = id                           #self 는 특별한 매개변수로, 함수 호출시 자동 생성됨
-        self.student_name = name               # => self에는 자기자신, 함수를 포함하고 있는 클래스가 들어감
-        self.student_grade = grade              #self 매개변수에는 자동으로 객체가 들어감
-                                                                 #나머지 매개변수에는 함수를 통해 전달받은 입력값이 들어감 
-                                                                
-    
-    def info(self):                                             #학생의 정보를 출력하는 함수
-        print(f'저는 {self.student_grade}학년 {self.student_name}입니다')       #저는 2학년 둘리입니다
+# 두번째 학생 만들기 => 객체 생성시 무조건 학생 정보 입력
+# 생성자의 매개변수에 맞게 값을 입력
+stu2 = Student(102,'도우너', 2)
 
-# 2.클래스 사용하기
-# 첫번째 학생을 만들고 학생의 정보를 초기화
-stu1 = Student()
-# 3. 클래스로 객체를 생성하고 객체의 함수를 사용
-stu1.setdata(101, '둘리' , 2)
-stu1.info()
-
-# 두번째 학생을 만들고 학생의 정보를 초기화
-stu2 = Student()
-stu2.setdata(102, '도우너' , 2)
-stu2.info()
-
-# 세번째 학생을 만들고 학생의 정보를 초기화
-stu3 = Student()
-stu3.setdata(103, '또치' , 2)
-stu3.info()
+# 학생의 정보를 하나씩 출력
+# 객체 . 멤버변수
+print(stu2.stu_id)
+print(stu2.stu_name)
+print(stu2.stu_grade)
