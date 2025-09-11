@@ -23,7 +23,7 @@
 
 # 모듈에 있는 모든 함수 가지고오기 = 모든 함수 =(*)
 # *을 사용하면 하나씩 나열할 필요x
-from mod1 import *
+from mod.mod1 import *
 
 # 가져온 기능 사용하기
 add(1,2)
